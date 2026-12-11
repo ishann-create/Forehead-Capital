@@ -1,0 +1,11 @@
+{
+  "name": "forehead-capital-clone",
+  "version": "1.0.0",
+  "description": "Forehead Capital — Guess the startup before the runway runs out. A phone-on-your-forehead party game and Daily Deal puzzle.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["party-game", "startup", "heads-up", "daily-puzzle"],
+  "license": "MIT"
+}

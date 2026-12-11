@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Forehead Capital</title>
+  <meta name="description" content="Guess the startup before the runway runs out. A phone-on-your-forehead party game for tech people." />
+  <meta name="theme-color" content="#F2EDE3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Forehead" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-screen="home">
+
+  <!-- SVG Icon Sprite -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 40 40">
+        <path d="M9 17c0-7.5 4.8-12 11-12s11 4.5 11 12v6.5c0 7.2-4.6 12.5-11 12.5S9 30.7 9 23.5V17z" fill="#151413"/>
+        <rect x="5" y="6" width="30" height="14" rx="4.5" fill="#FF6FAE" stroke="#151413" stroke-width="2.5"/>
+        <line x1="13.5" y1="13" x2="26.5" y2="13" stroke="#151413" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-google" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+        <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+      </symbol>
+      <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6"/>
+      </symbol>
+      <symbol id="i-horn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+        <line x1="11" y1="18.5" x2="13" y2="18.5"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+      </symbol>
+      <symbol id="i-prompt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5 7 10 12 5 17"/>
+        <line x1="12" y1="17" x2="19" y2="17"/>
+      </symbol>
+      <symbol id="i-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 3l14 9-6.5 1.8L10 20 5 3z"/>
+      </symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 2 5 4.5a2.5 2.5 0 0 1-5 0"/>
+        <line x1="12" y1="5.5" x2="12" y2="18.5"/>
+      </symbol>
+      <symbol id="i-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 5h12M6 10h12M9 5c3.5 0 5.5 2 5.5 5s-2 5-5.5 5H7l8 6"/>
+      </symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 8h12l1.2 12H4.8L6 8z"/>
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/>
+        <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/>
+        <path d="M7 4v2M10 3v3M13 4v2"/>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 17 9 11 13 15 21 7"/>
+        <polyline points="15 7 21 7 21 13"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== SCREEN 1: HOME ==================== -->
+  <main id="screen-home" class="screen screen-home">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./" id="brandHome">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+          <span>Forehead Capital</span>
+        </a>
+        <div class="top-actions">
+          <button id="soundToggle" class="icon-pill mono" type="button" aria-label="Toggle sound effects" title="Sound effects">
+            <span id="soundLabel">SFX ON</span>
+          </button>
+          <button id="authBtn" class="auth-btn" type="button" aria-label="Sign in with Google">
+            <svg class="g-icon" aria-hidden="true"><use href="#i-google"/></svg>
+            <span id="authBtnLabel">Sign in</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow mono">A party game for people who say “it’s Uber, but for…”</p>
+        <h1 class="hero-title">Guess the startup before the <mark>runway</mark> runs out.</h1>
+      </section>
+
+      <button id="dailyCta" class="daily-cta" type="button">
+        <div class="daily-cta-top">
+          <span class="mono daily-kicker" id="dailyCtaKicker">DAILY DEAL #8 · SOLO</span>
+          <span class="badge-new mono" id="dailyCtaBadge">New: leaderboard</span>
+        </div>
+        <div class="daily-cta-main">
+          <div>
+            <h2 id="dailyCtaTitle">Ten cards. 100 points.</h2>
+            <p id="dailyCtaSub">Every deck, one hard clue each. Guess before you take a hint for the full 10.</p>
+          </div>
+          <span class="daily-cta-go" id="dailyCtaGo">Play today’s cards →</span>
+        </div>
+      </button>
+
+      <section id="settings" class="settings-bar" aria-label="Game settings">
+        <span class="settings-label mono">RUNWAY</span>
+        <div class="seg-pills" role="radiogroup" aria-label="Round length">
+          <button class="seg-pill mono" type="button" role="radio" data-secs="30" aria-checked="false">30s</button>
+          <button class="seg-pill mono" type="button" role="radio" data-secs="60" aria-checked="true">60s</button>
+          <button class="seg-pill mono" type="button" role="radio" data-secs="90" aria-checked="false">90s</button>
+        </div>
+      </section>
+
+      <section class="decks-section" aria-label="Decks">
+        <div class="decks-head">
+          <h2>Pick a deck</h2>
+          <span class="mono decks-count" id="decksTotalLabel">10 decks · 646 cards</span>
+        </div>
+        <div id="deckGrid" class="deck-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN 2: READY ==================== -->
+  <section id="screen-ready" class="screen screen-ready" aria-label="Round setup">
+    <div class="wrap ready-wrap">
+      <header class="top">
+        <button id="readyBack" class="back-pill" type="button">← Decks</button>
+        <span id="readyChip" class="chip mono">86 FOUNDERS</span>
+      </header>
+
+      <div class="ready-body">
+        <div class="ready-copy">
+          <span id="readyNum" class="mono ready-num">DECK 01</span>
+          <h1 id="readyTitle" class="ready-title">Founders</h1>
+          <p id="readySub" class="ready-sub">Guess the person behind the startup</p>
+
+          <ul class="rules mono">
+            <li><span class="rule-key">↓ Funded</span> — tap, swipe down, or press ↓ / Enter</li>
+            <li><span class="rule-key">↑ Pass</span> — tap, swipe up, or press ↑</li>
+            <li><span id="readySecs">60</span> seconds of runway</li>
+          </ul>
+
+          <div class="ready-cta-row">
+            <button id="startBtn" class="btn-start" type="button">Start round</button>
+            <button id="tiltBtn" class="btn-tilt mono hidden" type="button">Tilt mode: OFF</button>
+          </div>
+        </div>
+
+        <div class="ready-art" aria-hidden="true">
+          <svg viewBox="0 0 260 270" class="forehead-svg">
+            <!-- Curved arrows -->
+            <path d="M168 48c20 4 34 19 36 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <polyline points="160 56 168 47 177 55" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="195" y="46" class="art-mono" fill="currentColor">PASS</text>
+
+            <path d="M168 202c20-4 34-19 36-40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <polyline points="160 194 168 203 177 195" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="180" y="218" class="art-mono" fill="currentColor">FUNDED</text>
+
+            <!-- Head silhouette -->
+            <path d="M62 126c0-40 24-66 56-66s56 26 56 66v34c0 38-23 68-56 68s-56-30-56-68v-34z" fill="currentColor" opacity="0.92"/>
+            <!-- Forehead phone -->
+            <rect x="44" y="64" width="148" height="64" rx="14" fill="#F2EDE3" stroke="#151413" stroke-width="4"/>
+            <rect x="52" y="72" width="132" height="48" rx="9" fill="#FF6FAE" opacity="0.28"/>
+            <line x1="82" y1="96" x2="154" y2="96" stroke="#151413" stroke-width="5" stroke-linecap="round"/>
+            <!-- Hand holding phone -->
+            <rect x="28" y="84" width="22" height="36" rx="9" fill="#F2EDE3" stroke="#151413" stroke-width="3.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: STAGE ==================== -->
+  <section id="screen-stage" class="screen screen-stage" aria-label="Active round">
+    <!-- Countdown view -->
+    <div id="viewCount" class="v-count">
+      <p class="mono count-kicker">PITCH STARTS IN</p>
+      <div id="countNum" class="count-num">3</div>
+    </div>
+
+    <!-- Active play view -->
+    <div id="viewPlay" class="v-play hidden">
+      <div class="runway-track">
+        <div id="runwayBar" class="runway-bar"></div>
+      </div>
+
+      <header class="hud">
+        <button id="pauseBtn" class="hud-pause mono" type="button" aria-label="Pause">||</button>
+        <div id="timeLeft" class="hud-time mono">60s</div>
+        <div id="scoreWrap" class="hud-score mono">
+          <span id="scoreNum" class="score">0</span> FUNDED
+        </div>
+      </header>
+
+      <div id="fx" class="stage-fx" aria-hidden="true"></div>
+
+      <div class="stage-center">
+        <article id="card" class="play-card">
+          <h2 id="cardName" class="card-name">Stripe</h2>
+          <p id="cardClue" class="card-clue">Seven lines of code that power internet payments</p>
+        </article>
+      </div>
+
+      <footer class="stage-actions">
+        <button id="passBtn" class="act-btn act-pass" data-act="pass" type="button">
+          <span>↑ Pass</span>
+        </button>
+        <button id="fundedBtn" class="act-btn act-funded" data-act="funded" type="button">
+          <span>Funded ↓</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pauseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Paused">
+      <div class="modal-card pause-panel">
+        <p class="mono modal-kicker">ROUND PAUSED</p>
+        <h2>Board meeting.</h2>
+        <div class="pause-actions">
+          <button id="resumeBtn" class="btn-primary" type="button">Resume</button>
+          <button id="endRoundBtn" class="btn-secondary" type="button">End round</button>
+          <button id="quitDeckBtn" class="btn-ghost" type="button">Quit to decks</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 4: RESULTS ==================== -->
+  <section id="screen-results" class="screen screen-results" aria-label="Round results">
+    <div id="rain" class="rain" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./" id="resBrand">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+          <span>Forehead Capital</span>
+        </a>
+        <span id="resDeckChip" class="chip chip-outline mono">FOUNDERS</span>
+      </header>
+
+      <div class="results-hero">
+        <p id="resFundTag" class="mono results-kicker">FUND I · CLOSED</p>
+        <h1 id="resHeadline" class="results-title">0 founders funded</h1>
+        <p id="resVerdict" class="results-verdict">Pre-seed. Pre-everything.</p>
+        <p id="resMeta" class="mono results-meta">0 PASSED · 30S RUNWAY</p>
+
+        <div class="results-actions">
+          <button id="againBtn" class="btn-primary" type="button">Raise another round</button>
+          <button id="changeDeckBtn" class="btn-secondary" type="button">Change deck</button>
+          <button id="shareBtn" class="btn-pink" type="button">Share</button>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="term-sheet-col">
+          <div class="col-head">
+            <h3>Your term sheet</h3>
+            <span class="mono col-sub">Tap to share</span>
+          </div>
+          <button id="shareCardBtn" class="share-card-btn" type="button" aria-label="Download and share term sheet">
+            <img id="shareCard" class="share-card-img" alt="Forehead Capital Term Sheet" />
+          </button>
+        </div>
+
+        <div class="cap-col">
+          <div class="col-head">
+            <h3>Cap table</h3>
+            <span class="mono col-sub">In the order they came up</span>
+          </div>
+          <ol id="cap" class="cap-list"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 5: DAILY DEAL ==================== -->
+  <section id="screen-daily" class="screen screen-daily" aria-label="Daily Deal">
+    <!-- Daily Intro -->
+    <div id="dlyIntro" class="dly-intro">
+      <div class="wrap">
+        <header class="top">
+          <button id="dlyBack" class="back-pill" type="button">← Decks</button>
+          <div class="dly-top-right">
+            <span id="dlyChip" class="chip chip-dark mono">DAILY #8</span>
+            <button id="dlyAuthBtn" class="auth-btn" type="button">
+              <svg class="g-icon" aria-hidden="true"><use href="#i-google"/></svg>
+              <span id="dlyAuthLabel">Sign in</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="dly-intro-grid">
+          <div class="dly-intro-copy">
+            <p class="mono dly-kicker">DAILY DEAL · SOLO · SAME FOR EVERYONE</p>
+            <h1 class="dly-title">Ten cards. 100 points.</h1>
+            <p class="dly-desc">Every card starts with a hard clue. Stuck? Get a hint, but the card is worth less. A wrong guess gives you the next hint too.</p>
+
+            <ul class="dly-scoring mono">
+              <li><span class="sq sq-10"></span><strong>10 pts</strong> · Guess it from the hard clue</li>
+              <li><span class="sq sq-8"></span><strong>8 pts</strong> · After one hint</li>
+              <li><span class="sq sq-5"></span><strong>5 pts</strong> · After two hints (the letters)</li>
+              <li><span class="sq sq-0"></span><strong>0</strong> · Skip, or miss after both hints</li>
+            </ul>
+
+            <button id="dlyLbBtn" class="dly-lb-card" type="button">
+              <div>
+                <div class="dly-lb-top">
+                  <span class="dly-lb-title">Daily leaderboard</span>
+                  <span class="badge-new mono">NEW</span>
+                </div>
+                <span class="dly-lb-sub" id="dlyLbSub">Finish to see where you rank</span>
+              </div>
+              <span class="mono dly-lb-go">Top scores →</span>
+            </button>
+
+            <button id="dlyStartBtn" class="btn-start dly-start-btn" type="button">Start today’s cards</button>
+          </div>
+
+          <div class="dly-fan" aria-hidden="true">
+            <div class="fan-card fan-1" style="--bg:#7357FF;--fg:#FFFFFF">
+              <span class="mono">AI</span>
+              <strong>?</strong>
+            </div>
+            <div class="fan-card fan-2" style="--bg:#FF9933;--fg:#1F0D00">
+              <span class="mono">INDIAN STARTUPS</span>
+              <strong>_ _ _ _</strong>
+            </div>
+            <div class="fan-card fan-3" style="--bg:#C6F24E;--fg:#151413">
+              <span class="mono">FOUNDERS</span>
+              <strong>10 PTS</strong>
+            </div>
+            <div class="fan-card fan-4" style="--bg:#F2EDE3;--fg:#151413">
+              <span class="mono">CONSUMER APPS</span>
+              <strong>HARD CLUE</strong>
+              <div class="fan-tiles"><span>S</span><span>U</span><span>B</span><span>?</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Play -->
+    <div id="dlyPlay" class="dly-play hidden">
+      <div class="wrap dly-play-wrap">
+        <header class="dly-hud">
+          <button id="dlyExitPlay" class="dly-x-btn" type="button" aria-label="Save and go back to the decks">✕</button>
+          <span id="dlyCardNum" class="mono">Card 1 of 10</span>
+          <span id="dlyPoints" class="mono dly-pts-pill">0 points</span>
+        </header>
+
+        <div id="dlyProgress" class="dly-progress" aria-label="Daily progress"></div>
+
+        <article id="dlyCard" class="dly-card">
+          <div class="dly-card-head">
+            <span id="dlyCatBadge" class="dly-cat-badge mono">Consumer Apps</span>
+            <span id="dlyWorth" class="mono dly-worth">Worth 10 points</span>
+          </div>
+
+          <div class="dly-clue-block">
+            <span class="mono dly-clue-label">Hard clue</span>
+            <p id="dlyHardClue" class="dly-clue-text"></p>
+          </div>
+
+          <div id="dlyHint1Box" class="dly-clue-block dly-hint-box hidden">
+            <span class="mono dly-clue-label">Hint 1 (−2 pts)</span>
+            <p id="dlyHint1Text" class="dly-clue-text"></p>
+          </div>
+
+          <div id="dlyHint2Box" class="dly-clue-block dly-hint-box hidden">
+            <span class="mono dly-clue-label">Hint 2 · The letters (worth 5 pts)</span>
+            <p id="dlyHint2Text" class="dly-letters mono"></p>
+          </div>
+
+          <div id="dlyTools" class="dly-tools">
+            <button id="dlyHintBtn" class="btn-secondary btn-sm" type="button">Get a hint −2 points</button>
+            <button id="dlySkipBtn" class="btn-ghost btn-sm" type="button">Skip</button>
+          </div>
+        </article>
+
+        <form id="dlyForm" class="dly-form" autocomplete="off">
+          <label for="dlyInput" class="mono dly-input-label">Type two letters for suggestions</label>
+          <div class="dly-input-row">
+            <div class="dly-ac-wrap">
+              <input id="dlyInput" type="text" class="dly-input" placeholder="Name the company…" enterkeyhint="send" aria-autocomplete="list" aria-controls="dlySugg" />
+              <ul id="dlySugg" class="dly-sugg hidden" role="listbox"></ul>
+            </div>
+            <button id="dlyGuessBtn" class="btn-primary" type="submit">Guess</button>
+          </div>
+        </form>
+
+        <div id="dlyMsg" class="dly-msg hidden" role="status"></div>
+
+        <div id="dlyNextRow" class="dly-next-row hidden">
+          <button id="dlyNextBtn" class="btn-primary dly-next-btn" type="button">Next card →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Done -->
+    <div id="dlyDone" class="dly-done hidden">
+      <div class="wrap dly-done-wrap">
+        <header class="top">
+          <button id="dlyDoneBack" class="back-pill" type="button">← Decks</button>
+          <span id="dlyDoneChip" class="chip chip-outline mono">DAILY #8 · COMPLETE</span>
+        </header>
+
+        <div class="dly-done-hero">
+          <p class="mono results-kicker" id="dlyDoneKicker">DAILY DEAL #8 · CLOSED</p>
+          <h1 class="results-title" id="dlyDoneScore">0 / 100 points</h1>
+          <p class="results-verdict" id="dlyDoneMeta">0s elapsed · Streak: 1 day</p>
+
+          <div id="dlyDoneGrid" class="dly-done-grid"></div>
+
+          <div class="results-actions">
+            <button id="dlyShareBtn" class="btn-pink" type="button">Share result</button>
+            <button id="dlyDoneLbBtn" class="btn-primary" type="button">View leaderboard</button>
+            <button id="dlyDoneHomeBtn" class="btn-secondary" type="button">Back to decks</button>
+          </div>
+        </div>
+
+        <div class="cap-col dly-done-cap">
+          <div class="col-head">
+            <h3>Today’s cards</h3>
+            <span class="mono col-sub">How each pitch went</span>
+          </div>
+          <ol id="dlyDoneList" class="cap-list"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LEADERBOARD MODAL ==================== -->
+  <div id="lbModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Daily leaderboard">
+    <div class="modal-card lb-panel">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="lb-head">
+        <div>
+          <p id="lbKicker" class="mono modal-kicker">DAILY DEAL #8</p>
+          <h2>Leaderboard</h2>
+        </div>
+        <button id="lbClose" class="modal-close" type="button" aria-label="Close leaderboard">×</button>
+      </div>
+
+      <div class="lb-tabs" role="tablist">
+        <button id="lbTabToday" class="lb-tab active" role="tab" aria-selected="true" data-board="today" type="button">Today</button>
+        <button id="lbTabStreaks" class="lb-tab" role="tab" aria-selected="false" data-board="streak" type="button">Streaks</button>
+      </div>
+
+      <p id="lbSubhead" class="mono lb-subhead">TOP SCORES FOR TODAY’S CARDS</p>
+
+      <div id="lbBody" class="lb-body"></div>
+
+      <p class="mono lb-foot">Ranked by points, then time · new board at midnight</p>
+    </div>
+  </div>
+
+  <!-- ==================== SIGN IN / ACCOUNT MODAL ==================== -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Account">
+    <div class="modal-card auth-panel">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="lb-head">
+        <div>
+          <p id="authModalKicker" class="mono modal-kicker">FOUNDER ACCOUNT</p>
+          <h2 id="authModalTitle">Sign in to play</h2>
+        </div>
+        <button id="authClose" class="modal-close" type="button" aria-label="Close sign in">×</button>
+      </div>
+
+      <!-- Signed-out view -->
+      <div id="authSignedOut">
+        <p class="auth-desc">Sign in with Google or create a Founder Account to save your Daily Deal scores, streaks, and leaderboard rank.</p>
+
+        <button id="googleAuthBtn" class="google-cta" type="button">
+          <svg class="g-icon" aria-hidden="true"><use href="#i-google"/></svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div id="googleSetupNote" class="auth-note hidden">
+          <p class="mono auth-note-title">GOOGLE OAUTH SETUP</p>
+          <p>Add <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> in <code>.env</code> with redirect URI <code>http://localhost:3000/api/auth/google/callback</code> to enable live Google OAuth. Or sign up below right now:</p>
+        </div>
+
+        <div class="auth-divider mono"><span>OR CONTINUE WITH EMAIL</span></div>
+
+        <form id="authForm" class="auth-form">
+          <div>
+            <label for="authNameInput" class="mono dly-input-label">Display name</label>
+            <input id="authNameInput" type="text" class="dly-input" maxlength="32" placeholder="e.g. Ananya V." autocomplete="name" required />
+          </div>
+          <div>
+            <label for="authEmailInput" class="mono dly-input-label">Email address</label>
+            <input id="authEmailInput" type="email" class="dly-input" placeholder="ananya@startup.com" autocomplete="email" required />
+          </div>
+          <p id="authErrorMsg" class="auth-error hidden"></p>
+          <button id="authSubmitBtn" type="submit" class="btn-primary auth-submit">Create / Sign in account</button>
+        </form>
+      </div>
+
+      <!-- Signed-in profile view -->
+      <div id="authSignedIn" class="hidden">
+        <div class="profile-card">
+          <div id="profileAvatarWrap" class="profile-avatar-wrap"></div>
+          <div class="profile-meta">
+            <div class="profile-name-row">
+              <strong id="profileName">Founder</strong>
+              <span id="profileProviderBadge" class="badge-new mono">GOOGLE</span>
+            </div>
+            <span id="profileEmail" class="profile-email mono"></span>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-box">
+            <span class="mono stat-label">DAILY STREAK</span>
+            <strong id="profileStreak" class="stat-val">0 days</strong>
+          </div>
+          <div class="stat-box">
+            <span class="mono stat-label">DECKS PLAYED</span>
+            <strong id="profileDecks" class="stat-val">0 / 10</strong>
+          </div>
+        </div>
+
+        <div class="auth-form-actions">
+          <button id="signOutBtn" type="button" class="btn-secondary auth-submit">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast mono hidden" role="status" aria-live="polite"></div>
+
+  <script src="./decks.js"></script>
+  <script src="./names.js"></script>
+  <script src="./card.js"></script>
+  <script src="./lb.js"></script>
+  <script src="./daily.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

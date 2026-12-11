@@ -1,0 +1,17 @@
+{
+  "name": "Forehead Capital",
+  "short_name": "Forehead",
+  "description": "Guess the startup before the runway runs out. A phone-on-your-forehead party game for tech people.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F2EDE3",
+  "theme_color": "#F2EDE3",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
