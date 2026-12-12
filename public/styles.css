@@ -855,30 +855,88 @@ body[data-screen="stage"] {
 .stage-fx {
   position: absolute;
   inset: 0;
-  display: flex;
+  z-index: 20;
+  display: none;
+  pointer-events: none;
+  overflow: hidden;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: clamp(3rem, 11vw, 7rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 20;
-  transition: opacity 0.16s ease;
-}
-
-.stage-fx.show-funded {
-  background: rgba(25, 195, 125, 0.92);
+  text-align: center;
+  gap: 2vmin;
   color: var(--funded-ink);
-  opacity: 1;
+  background: var(--funded);
+  --angle: -7deg;
 }
-
 .stage-fx.show-pass {
-  background: rgba(255, 74, 46, 0.92);
-  color: #fff;
-  opacity: 1;
+  background: var(--pass);
+  color: #2b0c04;
+  --angle: 6deg;
 }
-
+.stage-fx.show-funded, .stage-fx.show-pass {
+  display: flex;
+  animation: decision-in 100ms ease-out;
+}
+.stage-fx strong {
+  font-size: min(16vw, 23vh);
+  line-height: 1;
+  letter-spacing: -.055em;
+  font-weight: 800;
+  border: .065em solid;
+  border-radius: .14em;
+  padding: .02em .2em .1em .15em;
+  margin-bottom: 4vmin;
+  transform: rotate(var(--angle));
+  animation: impact 310ms ease-out both;
+}
+.show-pass strong {
+  animation: impact 310ms ease-out both, reject 340ms 260ms ease-out;
+}
+.stage-fx span {
+  max-width: 92%;
+  overflow-wrap: anywhere;
+  font-size: clamp(18px, 5vmin, 38px);
+  font-weight: 750;
+  animation: rise 200ms 115ms both;
+}
+.stage-fx small {
+  font-size: clamp(11px, 2.7vmin, 17px);
+  letter-spacing: .13em;
+  animation: rise 220ms 175ms both;
+}
+.show-funded::before {
+  content: '';
+  position: absolute;
+  width: min(86vw, 110vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(currentColor 0deg 1deg, transparent 1deg 15deg);
+  mask-image: radial-gradient(closest-side, transparent 74%, black 75%);
+  animation: rays 510ms 115ms both;
+}
+@keyframes rays {
+  from { transform: scale(.45); opacity: 0; }
+  30% { opacity: .6; }
+  to { transform: scale(1.35); opacity: 0; }
+}
+@keyframes decision-in { from { opacity: 0; } }
+@keyframes impact {
+  from { transform: scale(1.85) rotate(0); opacity: 0; }
+  48% { transform: scale(.88) rotate(var(--angle)); opacity: 1; }
+  73% { transform: scale(1.055) rotate(var(--angle)); }
+  to { transform: scale(1) rotate(var(--angle)); }
+}
+@keyframes reject {
+  20% { translate: -3vw; }
+  40% { translate: 2vw; }
+  60% { translate: -1vw; }
+  80% { translate: .5vw; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .stage-fx, .stage-fx *, .stage-fx::before { animation: none !important; }
+  .show-funded::before { display: none; }
+}
 /* ==================== MODALS ==================== */
 .modal-backdrop {
   position: fixed;

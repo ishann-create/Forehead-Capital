@@ -23,7 +23,6 @@
     pausedTotalMs: 0,
     rafId: 0,
     countTimer: 0,
-    cooldownUntil: 0,
     tiltEnabled: false,
     tiltReady: true,
     tiltBaseline: null,
@@ -504,7 +503,6 @@
     state.history = [];
     state.phase = 'count';
     state.pausedTotalMs = 0;
-    state.cooldownUntil = 0;
     state.tiltBaseline = null;
     state.tiltReady = true;
 
@@ -603,9 +601,7 @@
 
   function act(kind) {
     if (state.phase !== 'play') return;
-    const now = performance.now();
-    if (now < state.cooldownUntil) return;
-    state.cooldownUntil = now + 260;
+    if (fxTimer) return;
 
     const [name, clue] = state.cards[state.cardIndex];
     if (kind === 'funded') {
@@ -615,35 +611,45 @@
       el.scoreNum.classList.remove('bump');
       void el.scoreNum.offsetWidth;
       el.scoreNum.classList.add('bump');
-      flashFx('FUNDED', 'show-funded');
+
       playSfx('funded');
       haptic(28);
     } else {
       state.passed += 1;
       state.history.push({ name, clue, status: 'passed' });
-      flashFx('PASS', 'show-pass');
+
       playSfx('pass');
       haptic([15, 25, 15]);
     }
 
     state.cardIndex += 1;
-    setTimeout(() => {
+    const funded = kind === 'funded';
+    const stamp = document.createElement('strong');
+    stamp.textContent = funded ? 'FUNDED' : 'PASS';
+    const title = document.createElement('span');
+    title.textContent = name;
+    const detail = document.createElement('small');
+    detail.className = 'mono';
+    detail.textContent = funded ? '+1  /  PORTFOLIO' : 'NEXT PITCH  ↑';
+    el.fx.replaceChildren(stamp, title, detail);
+    el.fx.className = funded ? 'stage-fx show-funded' : 'stage-fx show-pass';
+    fxTimer = setTimeout(() => {
+      clearDecision();
       if (state.phase === 'play') showCurrentCard();
-    }, 150);
+    }, 820);
   }
 
   let fxTimer = 0;
-  function flashFx(text, cls) {
-    el.fx.textContent = text;
-    el.fx.className = `stage-fx ${cls}`;
+  function clearDecision() {
     clearTimeout(fxTimer);
-    fxTimer = setTimeout(() => {
-      el.fx.className = 'stage-fx';
-    }, 170);
+    fxTimer = 0;
+    el.fx.className = 'stage-fx';
+    el.fx.replaceChildren();
   }
 
   function pauseRound() {
     if (state.phase !== 'play') return;
+    if (fxTimer) { clearDecision(); showCurrentCard(); }
     state.phase = 'paused';
     state.pauseStartMs = performance.now();
     cancelAnimationFrame(state.rafId);
@@ -662,10 +668,12 @@
     cancelAnimationFrame(state.rafId);
     clearInterval(state.countTimer);
     if (state.phase === 'done' || state.phase === 'idle') return;
+    const betweenCards = Boolean(fxTimer);
+    clearDecision();
     state.phase = 'done';
     el.pauseModal.classList.add('hidden');
 
-    if (timedOut && state.cards[state.cardIndex]) {
+    if (timedOut && !betweenCards && state.cards[state.cardIndex]) {
       const [name, clue] = state.cards[state.cardIndex];
       state.history.push({ name, clue, status: 'timeout' });
     }
