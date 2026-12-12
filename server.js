@@ -161,12 +161,18 @@ function getSessionUser(req) {
   const cookies = parseCookies(req);
   const payload = verifyValue(cookies.fc_session);
   if (!payload || !payload.uid) return null;
+  // Vercel can route the next request to an instance with an empty /tmp.
+  if (payload.profile?.id === payload.uid && payload.profile.provider === 'google') {
+    return payload.profile;
+  }
   const users = readUsers();
   return users[payload.uid] || null;
 }
 
 function getRedirectUri(req) {
-  if (process.env.GOOGLE_REDIRECT_URI) return process.env.GOOGLE_REDIRECT_URI;
+  const redirect = process.env.GOOGLE_REDIRECT_URI?.trim();
+  if (redirect && (process.env.VERCEL !== '1' || redirect.startsWith('https://'))) return redirect;
+  if (process.env.VERCEL === '1') return `https://${req.headers.host}/api/auth/google/callback`;
   const proto = req.headers['x-forwarded-proto'] || 'http';
   const host = req.headers.host || `localhost:${PORT}`;
   return `${proto}://${host}/api/auth/google/callback`;
@@ -415,7 +421,8 @@ const server = http.createServer(async (req, res) => {
         provider: 'google'
       });
 
-      const sessionToken = signValue({ uid: user.id, exp: Date.now() + 30 * 24 * 60 * 60 * 1000 });
+      const { id, email, name, picture, provider } = user;
+      const sessionToken = signValue({ uid: id, profile: { id, email, name, picture, provider }, exp: Date.now() + 30 * 24 * 60 * 60 * 1000 });
       res.writeHead(302, {
         'Set-Cookie': [
           makeCookie('fc_session', sessionToken, 30 * 24 * 60 * 60),

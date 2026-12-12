@@ -276,7 +276,7 @@
     if (authOk === 'google' && state.user) {
       showToast(`Signed in with Google as ${state.user.name}`);
     } else if (authErr) {
-      showToast(authErr === 'google_not_configured' ? 'Add Google OAuth keys in .env to enable Google login' : `Google sign-in failed (${authErr})`);
+      showToast(authErr === 'google_not_configured' ? 'Google sign-in is temporarily unavailable. Please try again later.' : `Google sign-in failed (${authErr})`);
     }
   }
 
