@@ -27,7 +27,10 @@ loadEnv();
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const DATA_DIR = path.join(__dirname, 'data');
+// Vercel only allows temporary writes outside the deployment bundle.
+const DATA_DIR = process.env.VERCEL === '1'
+  ? path.join(require('node:os').tmpdir(), 'forehead-capital')
+  : path.join(__dirname, 'data');
 const LB_FILE = path.join(DATA_DIR, 'leaderboard.json');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const SECRET_FILE = path.join(DATA_DIR, 'auth-secret.txt');
