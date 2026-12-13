@@ -1,4 +1,14 @@
-# Forehead Capital
+<div align="center">
+
+<img src="docs/banner.svg" alt="Forehead Capital: Guess the startup before the runway runs out" width="100%">
+
+<img src="https://img.shields.io/badge/Node.js-14100e?style=for-the-badge&labelColor=14100e&color=fb923c" alt="Node.js"> <img src="https://img.shields.io/badge/JavaScript-14100e?style=for-the-badge&labelColor=14100e&color=fb923c" alt="JavaScript"> <img src="https://img.shields.io/badge/Canvas-14100e?style=for-the-badge&labelColor=14100e&color=fb923c" alt="Canvas"> <img src="https://img.shields.io/badge/HTML5-14100e?style=for-the-badge&labelColor=14100e&color=fb923c" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-14100e?style=for-the-badge&labelColor=14100e&color=fb923c" alt="CSS3">
+
+</div>
+
+![Forehead Capital screenshot](docs/screenshot.png)
+
+---
 
 **Guess the startup before the runway runs out.**  
 A phone-on-your-forehead party game and daily startup trivia challenge built with zero-dependency Node.js, HTML, CSS, and Canvas.
